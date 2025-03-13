@@ -1,0 +1,85 @@
+## Directly Resolved Faults
+
+* **F5a:** Resolved with commit [change to mysql ts-train](https://github.com/FudanSELab/train-ticket/pull/188/commits/0e622e2701f6ca5f883fbbf2cdacea971ea033fe) - April 29, 2022
+
+  The `ts-train-service` now correctly perform an `isPresent()`-check instead of the previous incorrect `null`-check:
+
+  ![image.png](uploads/dd67d482cbf82d0e6553477f02388c0a/image.png)
+* **F5b:** Resolved with commit [fix station](https://github.com/FudanSELab/train-ticket/pull/227/commits/1aec822d92c410e77466b71b7d104927368834fc#diff-4bb901d7d57e8944be72ae077e9623ae837eac73cfad167d44d3644cd9e7b5e5) - Jul 13, 2022
+
+  The `ts-station-service` now correctly perform an `isPresent()`-check instead of the previous incorrect `null`-check:
+
+  ![image.png](uploads/597714597e46e1ef3887f6563e377b3d/image.png){width="527" height="60"}
+* **F9a and F9b:** Resolved with commit [fix Order/Orderother about date type bug](https://github.com/FudanSELab/train-ticket/pull/227/commits/f0bc35ec48ce3f393517716592d3230617b70e28) - July 28, 2022
+
+  Instead of receiving a `Date` object as a path variable, the `ts-order-service` and `ts-order-other-service` now correctly accept a string object as a path variable, which is then correctly transformed into the desired `Date` object:
+
+  ![image.png](uploads/e04a452b9566169d1880aa9f031f7c80/image.png){width="794" height="160"}
+* **F13a:** Resolved with commit [optimize travel and seat loop dependency](https://github.com/FudanSELab/train-ticket/pull/227/commits/0fc20cdb1018b02dcf74ec5d489fbadda45f709c) - July 21, 2022
+
+  The `ts-basic-service` now no longer generates an empty string that will be used as a path variable for the `ts-price-service`, and instead correctly returns an unsuccessful response beforehand:
+
+  ![image.png](uploads/01407bda79a3ac3a0c28d4af6a8901e3/image.png){width="685" height="299"}
+* **F16a and F16b:** Resolved with commit [modify timeout value](https://github.com/FudanSELab/train-ticket/commit/a4ed2433b0b6ab6e0d60115fc19efecb2548c6cd) - June 8, 2020
+
+  The timeout values defined in the controller classes of the `ts-preserve-service` and `ts-preserve-other-service` were increased from 5000 milliseconds to 20000 milliseconds to resolve the insufficient timeout value:
+
+  ![image.png](uploads/02ce3203d1b4f127012b51bf28a69fba/image.png){width="728" height="100"}
+* **F27b:** Resolved with commit [Hd mysql](https://github.com/FudanSELab/train-ticket/commit/c18acfbe3a00b09c4bb54ba2c3ef0e2b6022da1f#diff-5e4589c7045f4aa43ff460429768d9822520aeddfd511518fed75fc4e8c5a8c8) - June 12, 2022
+
+  All faults related to F27 stemmed from failing to check whether a string could be converted to a UUID before attempting the conversion, leading to a `NumberFormatException`. In the `ts-security-service`, this fault was addressed by changing the data type of identifiers from UUID to string, eliminating the need for conversion:
+
+  ![image.png](uploads/ace29fad3e77d0c4d88ed0bd658e487e/image.png){width="581" height="125"}
+* **F27c:** Resolved with commit [change to mysql ts-auth](https://github.com/FudanSELab/train-ticket/pull/188/commits/953a95d46be74ec9698b6dc717b4a635c19d1dcc) - April 29, 2022
+
+  All faults related to F27 stemmed from failing to check whether a string could be converted to a UUID before attempting the conversion, leading to a `NumberFormatException`. In the `ts-auth-service`, this fault was addressed by changing the data type of identifiers from UUID to string, eliminating the need for conversion:
+
+  ![image.png](uploads/b3e9156a0dd09e75992fcf1ea6d18e5d/image.png){width="711" height="127"}
+
+## Indirectly Resolved Faults
+
+* **F6:** Indirectly resolved with commit [optimize travel and seat loop dependency](https://github.com/FudanSELab/train-ticket/pull/227/commits/0fc20cdb1018b02dcf74ec5d489fbadda45f709c#diff-e25e64401a2eea998f3ccf9d47ed5baec57d6ab2c0b0274137ee878a1984d648) - July 21, 2022
+
+  F6 involved a faulty `null`-check, as the method `getRouteByRouteId()` within the `ts-travel-service` incorrectly returned a new route object with default (uninitialized) values when no matching route was found. While this method remains unaltered in version 1.0.0, the service implementation no longer invokes it, thereby avoiding the fault as a byproduct:
+
+  ![image.png](uploads/f9c68f2b5705b460abc6c12970f7c46b/image.png){width="891" height="246"}
+* **F11:** Indirectly resolved with commit [remove hystrix](https://github.com/FudanSELab/train-ticket/commit/cab7d8195025c571f86278f9f56f3838943dbaa2) - July 19, 2020
+
+  The mismatch between two different data types (`HTTPEntity` vs. `ResponseEntity<Response>`) is no longer present in version 1.0.0. However, the commit which resolved the fault deleted all occurrences of fallback methods. Therefore, whether this fault was recognized and intentionally addressed by its developers or resolved as a byproduct of broader changes remains unknown:
+
+  ![image.png](uploads/1be40fd534adb886a4dedd30e7459d64/image.png){width="624" height="258"}
+* **F13b and F13c:** Indirectly resolved with commit [delete service ticketinfo](https://github.com/FudanSELab/train-ticket/pull/227/commits/194860f3787df67e04e714ca602107492ec97aa6) - December 31, 2021
+
+  F13b and F13c involved passing an empty string variable as a path to the ts-ticketinfo-service. The `ts-ticketinfo-service` was removed entirely with this commit, removing the request made to this service and indirectly resolving these faults in the `ts-travel-service` (F13b) and `ts-travel2-service` (F13c).
+* **F20a and F20b:** Indirectly resolved with commit [fix bugs](https://github.com/FudanSELab/train-ticket/pull/223/commits/7daba5e104d9bc1bc74298bccba08f135513b891#diff-12e149c1e7a77632a1cc9e379d146a29f39260121eeb4116f11ee0af6d791d60) - July 26, 2022
+
+  An unhandled `IndexOutOfBoundsException` occurred in the `ts-order-service` (F20a) and `ts-order-other-service` (F20b) due to unchecked access to an empty list of stations returned by the requested `ts-station-service`. Within both services, this request to the `ts-station-service` has been commented out, which resolved the fault in the process of this change. It remains unclear whether this request was commented out specifically to address this fault or was part of broader service changes:
+
+  ![image.png](uploads/d874e60dd25a857c22b19ab318264d42/image.png){width="562" height="151"}
+
+## Partially Resolved Faults
+
+* **F4a:** Partially resolved with commit [Station food](https://github.com/FudanSELab/train-ticket/pull/227/commits/1f1f713eb4ca0d5c7d39d0d1b3d40d690453d546#diff-18a06112e8106ddeea75a880fb5518046ecad1759198a8f3bb414c67904445cd) (January 4, 2022) and [Fix food service](https://github.com/FudanSELab/train-ticket/pull/227/commits/25cdce3f434c3a0e284cbf2c0ff0ed2595409837#diff-73bbbcfb9ad2b989b7d6f2b3470410ccb7c68477dd8e410da805faeb6fe26b25) (July 27, 2022)
+
+  F4a involved an incorrect null-check with a repository method that never returns null. The `ts-food-map-service`, which previously contained multiple instance of this fault, was removed. Its functionality was split into two new services: `ts-train-food-service` and `ts-station-food-service` with commit [Station food](https://github.com/FudanSELab/train-ticket/pull/227/commits/1f1f713eb4ca0d5c7d39d0d1b3d40d690453d546#diff-18a06112e8106ddeea75a880fb5518046ecad1759198a8f3bb414c67904445cd) (January 4, 2022).
+
+  In the `ts-train-food-service`, the fault was addressed , as the repository method has been altered with commit<span dir=""> </span>[Fix food service](https://github.com/FudanSELab/train-ticket/pull/227/commits/25cdce3f434c3a0e284cbf2c0ff0ed2595409837#diff-73bbbcfb9ad2b989b7d6f2b3470410ccb7c68477dd8e410da805faeb6fe26b25) (July 27, 2022) to be able to return null, as it returns a single object instead of a list:
+
+  ![image.png](uploads/ca1a396fdfa03510610a765872b3a5ca/image.png){width="613" height="177"}
+
+  However, in the `ts-station-food-service`, the method containing the fault remains unchanged from its previous implementation in the `ts-food-map-service`:
+
+  ![image.png](uploads/73c432e4d7872faad6c16955b8d3b236/image.png){width="654" height="201"}
+
+  Consequently, F4a has only been partially resolved.
+* **F27e and F27f:** Partially resolved with commit [Cqq mysql](https://github.com/FudanSELab/train-ticket/pull/227/commits/5d79f31443dfbb4f1c4d9813e6f600ddb6c4231b) - June 10, 2022
+
+  All faults related to F27 stemmed from failing to check whether a string could be converted to a UUID before attempting the conversion, leading to a `NumberFormatException`. In the `ts-order-other-service` (F27e) and `ts-order-service` (F27f), this fault occurred multiple times within the same service. While most of these occurrences have been resolved by changing the data type of identifiers from UUID to string, eliminating the need for conversion:
+
+  ![image.png](uploads/556ec529d132244a629283039d48b272/image.png){width="538" height="74"}
+
+  the `deleteOrder()` method within both services remains unresolved:
+
+  ![image.png](uploads/f642592c39b29113f4ee66dd8fee103e/image.png){width="699" height="90"}
+
+  Consequently, F27e and F27f have only partially been resolved.
