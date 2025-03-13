@@ -11,7 +11,7 @@
 * [Fault Classification](./Fault-Classification)
 * [Commit History Analysis](./Commit-History-Analysis)
 * [Dependency Test Cases and Detected Faults](Dependency-Test-Cases-and-Detected-Faults)
-* [Additional: Adjustments to the Original Source Code](Additional:-Adjustments-to-the-Original-Source-Code)
+* [Adjustments to the Original Source Code](Adjustments-to-the-Original-Source-Code)
 
 
 
