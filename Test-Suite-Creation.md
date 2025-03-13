@@ -1,4 +1,4 @@
-# Initial Selection - Excluded Test Cases from the Selected Team
+## Initial Selection - Excluded Test Cases from the Selected Team
 
 Our test case selection strategy for combining the test suite involved selecting the team with the highest number of test cases first. The test cases from this team were typically included in the combined test suite to serve as a basis. However, some test cases were excluded, as they were either duplicates of an already existing test case in the test suite (and thus redundant) or were identified as incorrect due to issues such as misconfiguration, unexpected crashes, unexpected failures, or false passes.
 
@@ -43,3 +43,48 @@ The following test cases from the initially selected team were excluded:
 * **`ts-travel2-service` (Team 1):**
 
   We identified the test cases `validTestGetAllObjectsSuccess()` and `validTestGetAllObjectsCorrectly()` in the integration test class `GetAdminTripTravel2ServiceTest` as equivalent. The former test case verifies only that the returned object is a non-empty list, while the latter test case also verifies the content of the returned object. Since the latter test case covers what the former test case covers, and is additionally more detailed, we can omit the former test case.
+
+## **Breakdown of Test Cases per Service**
+
+The distribution of test cases across the system is detailed in the following table, which includes counts for all component and integration tests, as well as the amount of failing tests, unstable tests, fixed previously failing tests, and AuthTests.
+
+| Service | \# ALL Component Tests | \# FAILING Component Tests | \# ALL Integration Tests | \# FAILING Integration Tests | \# UNSTABLE Tests | \# FIXED PREVIOUSLY FAILING Tests | \# AuthTests |
+|---------|------------------------|----------------------------|--------------------------|------------------------------|-------------------|-----------------------------------|--------------|
+| ts-admin-basic-info-service | 97 |  |  |  |  |  |  |
+| ts-admin-order-service | 43 | 4 |  |  |  |  | 12 |
+| ts-admin-route-service | 22 | 3 |  |  |  |  | 9 |
+| ts-admin-travel-service | 33 | 1 |  |  |  |  |  |
+| ts-admin-user-service | 19 |  |  |  |  |  |  |
+| ts-assurance-service | 42 | 7 |  |  |  |  |  |
+| ts-auth-service | 30 | 3 | 5 |  |  |  |  |
+| ts-basic-service | 14 |  | 6 | 1 |  |  |  |
+| ts-cancel-service | 25 | 2 | 15 |  |  |  |  |
+| ts-config-service | 43 | 6 |  |  |  |  | 15 |
+| ts-consign-price-service | 20 | 6 |  |  |  |  |  |
+| ts-consign-service | 27 |  | 7 |  |  |  |  |
+| ts-contacts-service | 35 |  |  |  |  |  |  |
+| ts-execute-service | 18 | 2 | 8 |  |  |  | 6 |
+| ts-food-map-service | 21 | 3 |  |  |  |  |  |
+| ts-food-service | 33 | 1 | 4 |  |  |  |  |
+| ts-inside-payment-service | 34 | 2 | 9 | 3 |  |  |  |
+| ts-notification-service | 36 | 4 |  |  |  |  | 12 |
+| ts-order-other-service | 83 | 10 | 4 | 1 |  | 6 |  |
+| ts-order-service | 130 | 16 | 4 | 1 |  | 6 | 47 |
+| ts-payment-service | 22 |  |  |  |  |  |  |
+| ts-preserve-other-service | 15 | 1 | 14 | 2 |  | 1 |  |
+| ts-preserve-service | 15 | 1 | 14 | 2 |  | 1 |  |
+| ts-price-service | 49 |  |  |  |  |  |  |
+| ts-rebook-service | 24 | 3 | 23 | 5 |  |  |  |
+| ts-route-plan-service | 28 |  | 9 |  |  |  | 9 |
+| ts-route-service | 37 | 1 |  |  |  |  |  |
+| ts-seat-service | 20 | 1 | 12 |  | 1 |  |  |
+| ts-security-service | 43 | 6 | 7 |  |  |  | 15 |
+| ts-station-service | 56 | 6 |  |  |  |  |  |
+| ts-ticketinfo-service | 11 |  |  |  |  |  |  |
+| ts-train-service | 24 | 3 |  |  |  |  |  |
+| ts-travel-plan-service | 24 |  | 20 | 4 |  |  |  |
+| ts-travel-service | 70 | 5 | 20 | 4 |  |  |  |
+| ts-travel2-service | 70 | 4 | 20 | 3 |  |  |  |
+| ts-user-service | 45 | 1 | 9 | 1 |  | 10 | 15 |
+| ts-verification-code-service | 7 | 1 |  |  |  |  |  |
+| **SUM** | **1365** | **103** | **210** | **27** | **1** | **24** | **140** |
