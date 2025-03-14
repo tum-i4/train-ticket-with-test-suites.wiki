@@ -1,6 +1,16 @@
 ## Zhou et al.
+
+Classification of faults into their into Root Causes (_Internal_, _Interaction_, and _Environment_,) and Influence (_Functional_, and _Non-Functional_).
+               
+|  | **Functional**                                                                 | **Non-Functional**         |
+|----------------|------------------------------------------------------------------------------|---------------------------| 
+| **Internal**    | F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F14, F17, F18, F19, F20, F21, F22, F23, F25, F27 |                           |
+| **Interaction** | F13, F24                                                                    | F12, F15, F26, F16       |
+| **Environment** |                                                                              |                           |
+
 ## Waseem et al.
-### Table 1: Waseem et al. Classification  
+
+Taxonomy of issues in microservice systems.
 
 | Fault ID | Fault Description | Category | Sub-Category | Type of Issue |
 |----------|------------------|----------|--------------|--------------|
@@ -37,7 +47,7 @@
 
 ## Siva et al.
 
-### Table 2: Silva et al. Classification  
+Taxonomy of faults in microservice systems and their association with non-functional attributes. 
 
 | Fault ID | Fault Description | Silva et al. Sub-Category | Fault | Characteristic |
 |----------|------------------|---------------------------|-------|---------------|
@@ -72,6 +82,8 @@
 
 
 ## Gregor et al.
+
+Taxonomy of integration-relevant faults.
 
 | Fault ID | Category           | Sub-Category                  | Sub-Sub-Category     |
 |----------|--------------------|------------------------------|----------------------|
