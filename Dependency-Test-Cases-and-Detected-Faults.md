@@ -24,7 +24,7 @@ The following list highlights all test cases that uncovered each fault, along wi
   `FAILING_testGetAllTravelsTravel2NoContent()` → Edge Case
 - **F4a: Happy & Edge Case**
 
-  `FAILING_testGetTrainFoodTripNotExists()` Happy
+  `FAILING_testGetTrainFoodTripNotExists()` → Happy
 
   `FAILING_testGetFoodStoresByStationIdsZeroObjects()` → Happy
 
