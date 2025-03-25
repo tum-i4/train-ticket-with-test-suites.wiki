@@ -19,7 +19,7 @@
 
   The `ts-basic-service` now no longer generates an empty string that will be used as a path variable for the `ts-price-service`, and instead correctly returns an unsuccessful response beforehand:
 
-  ![image](https://github.com/user-attachments/assets/83e8be85-037d-499c-9e99-48a63024132a)
+  ![image](https://github.com/user-attachments/assets/22035fa9-48de-4ecc-9dfb-c6eabc3bad34)
 * **F16a and F16b:** Resolved with commit [modify timeout value](https://github.com/FudanSELab/train-ticket/commit/a4ed2433b0b6ab6e0d60115fc19efecb2548c6cd) - June 8, 2020
 
   The timeout values defined in the controller classes of the `ts-preserve-service` and `ts-preserve-other-service` were increased from 5000 milliseconds to 20000 milliseconds to resolve the insufficient timeout value:
