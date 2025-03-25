@@ -25,6 +25,12 @@ The following test cases from the initially selected team were excluded:
 * **`ts-preserve-other-service` (Team 1):**
 
   The integration test class `PostPreserveOtherTest` includes multiple test cases that verify the behavior of the service when other services are unavailable (e.g., `defectTestUnavailableNotificationService()`, `defectTestUnavailableConsignService()`, `defectTestUnavailableFoodService()`, `defectTestUnavailableAssuranceService()`). However, the service's behavior does not depend on which specific service is unavailable. Therefore, we consolidated these test cases into a single test case that verifies the service's behavior when its services are generally unavailable.
+
+* **General (Team 3):**
+
+  Similar to the point above, team 3 included multiple test cases that verify the behavior of the service when other services are unavailable for all integration test classes. As the service again does not depend on which specific service is unavailable, we consolidated these test cases into a single test case that varifies the service's behavior when its services are generally unavailable
+
+
 * **`ts-payment-service` (Team 1):**
 
   We identified the test cases `invalidTestMultipleObjects()` and `invalidTestDuplicateObject()` in the component test class `PostPaymentTest` as equivalent. Both test cases verify how the service behaves when multiple objects are provided as input in the request body (as a JSON array). The only difference is that, in the former test case, the second object in the JSON array is different. However, this variation does not alter the service's behavior compared to the latter test case. Therefore, we consolidated these test cases into a single test case that verifies the service's behavior when multiple objects are provided as JSON array.
