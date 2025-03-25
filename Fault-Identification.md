@@ -105,11 +105,12 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → Instead of:
 
-  ![image.png](uploads/50209f65c501e49720de3b96a5fd26a0/image.png){width="666" height="138"}
+  ![image](https://github.com/user-attachments/assets/a79a9d88-2465-4f80-a1fd-53359b79ed99)
 
   it should be:
+  
+  ![image](https://github.com/user-attachments/assets/19c1b8ae-cb25-4f32-87ee-96c5a05790bb)
 
-  ![image.png](uploads/9800d0a367de9d68deafc4d98b40ed56/image.png){width="667" height="138"}
 - :green_circle: **\[F25b\] PostPreserve**
 
   >>>
@@ -119,11 +120,11 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → Instead of:
 
-  ![image.png](/marcel_skalski/train-ticket/-/wikis/uploads/50209f65c501e49720de3b96a5fd26a0/image.png){width="666" height="138"}
+  ![image](https://github.com/user-attachments/assets/a79a9d88-2465-4f80-a1fd-53359b79ed99)
 
   it should be:
 
-  ![image.png](/marcel_skalski/train-ticket/-/wikis/uploads/9800d0a367de9d68deafc4d98b40ed56/image.png){width="668" height="139"}
+  ![image](https://github.com/user-attachments/assets/19c1b8ae-cb25-4f32-87ee-96c5a05790bb)
 - :green_circle: **\[F25a\] PostRebook**
 
   >>>
@@ -133,11 +134,11 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → Instead of:
 
-  ![image.png](/marcel_skalski/train-ticket/-/wikis/uploads/50209f65c501e49720de3b96a5fd26a0/image.png){width="677" height="140"}
+  ![image](https://github.com/user-attachments/assets/a79a9d88-2465-4f80-a1fd-53359b79ed99)
 
   it should be:
 
-  ![image.png](/marcel_skalski/train-ticket/-/wikis/uploads/9800d0a367de9d68deafc4d98b40ed56/image.png){width="673" height="140"}
+  ![image](https://github.com/user-attachments/assets/19c1b8ae-cb25-4f32-87ee-96c5a05790bb)
 - **:green_circle: \[F21\] PostSeats**
 
   >>>
@@ -147,7 +148,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → This test can sometimes cause a NullPointerException, and sometimes it does not. This is because of the setup done before executing the endpoint itself. We create tickets and randomly assign seatsNumbers to it. The service itself has a while loop
 
-  ![image.png](uploads/23a9981098bddd59ba46d8c9d660b446/image.png)
+  ![image](https://github.com/user-attachments/assets/82bb326c-3022-4d21-8f94-a1352d0ef71f)
 
   Which checks if the current seat is contained as a seatNumber. If yes, it will randomly reassign seat given a range and try again. If the seatNumbers of the tickets happen to contain all seatNumbers that are within the range of `rand.nextInt(range) + 1` the service will never be able to exit this while loop, eventually crash and trigger the fallback response with null values. This is how the NullPointerException can happen. Although the trigger of the NullPointerException is because of a misconfiguration of a test, the fact that we are able to get into an infinite while-loop can be considered as a mistake and could be categorized as a fault.
 - :red_circle: **PutTrain**
@@ -175,7 +176,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → when route service in incapable of finding a route, it fails and will return null. The travel service however will configure an empty Route, which which will lead to a check whether the list of returned routes is empty to always be false:
 
-  ![image.png](uploads/8ce017be4f899d2d50c3e4994219fcd2/image.png)
+  ![image](https://github.com/user-attachments/assets/832f541f-8c05-4c4e-b44b-0943ad7eafbb)
 
 **Integration Testing:**
 
@@ -344,7 +345,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → when route service in incapable of finding a route, it fails and will return null. The travel service however will configure an empty Route, which which will lead to a check whether the list of returned routes is empty to always be false:
 
-  ![image.png](uploads/e7d9a9615ebc6cb7f83630de95bc7626/image.png)
+  ![image](https://github.com/user-attachments/assets/832f541f-8c05-4c4e-b44b-0943ad7eafbb)
 - **:purple_circle: \[S1\] PostUsersRegister**
 
   >>>
@@ -469,7 +470,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → In Spring Security, the order of the filter chain is crucial. The filters are applied in the order they are defined. If `permitAll()` is the first filter, it will allow all requests to pass through, and subsequent security filters will be ignored:
 
-  ![image.png](uploads/35b87921cfe907fdd228b987c2365d5c/image.png)
+  ![image](https://github.com/user-attachments/assets/6559c7b7-ea7b-4ad9-a138-4c962d00f80c)
 - **:green_circle: \[F22\] General**
 
   >>>
@@ -590,11 +591,11 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → Essentially, the service is trying to do `tempOrder.getTravelDate().after(*null*);` which will cause a crash. This is because we compare
 
-  ![image.png](uploads/f6752a201709ef56c9e82ddaed00ba85/image.png)
+  ![image](https://github.com/user-attachments/assets/25fb4838-fa62-42ac-bcd3-837745583ddf)
 
   instead of
 
-  ![image.png](uploads/07e89355e0df0fe57ff9c1f168c5cc46/image.png)
+  ![image](https://github.com/user-attachments/assets/0b477df0-2d12-4b2b-8af2-10fb9756c74e)
 
   which does not make sense logically.
 - **:green_circle: \[F5b\] POST /stationservice/stations**
@@ -655,7 +656,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → The potential IndexOutOfBounds Exception will be raised here:
 
-  ![image.png](uploads/61a42188788c943e37732d2120976a33/image.png){width="694" height="196"}
+  ![image](https://github.com/user-attachments/assets/2bfe5535-65c0-4273-b04f-6ee99b06f44f)
 
   Because it is generally possible for travelTrips to be smaller than travel2trips.
 
@@ -669,7 +670,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → Presumably, what is meant here is this specific line of code in the implementation of the travel services:
 
-  ![image.png](uploads/e1cb34f3f19a979dd9d3fb7f82db7ca4/image.png)
+  ![image](https://github.com/user-attachments/assets/8930e45d-50a8-4ec3-b0e7-a9303e937d39)
 
   Generally, null returned by called services is only rarely checked. It is unknown whether the developer did not implement null-checks by mistake, or whether the developer intentionally did not check for it, as the Exception will be caught by @Hystrix either way. Since the message of the fallback response is non-existent, this issue is assigned to SPECIAL CASE.
 - :purple_circle: \[**S1\]** **ROUTEPLANSERVICE**:
@@ -681,7 +682,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → This issue is caused here:
 
-  ![image.png](uploads/968c08ede82022a5bfaff3ce844d6c6d/image.png){width="653" height="155"}
+  ![image](https://github.com/user-attachments/assets/59c21c50-a311-445e-8e3d-4b04d21dea49)
 
   We only check for G and D, and in all other cases, call travel2service, which if the tripId is not Z, T or K, will result in the travel2service returning null.
 
@@ -695,7 +696,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → The securityConfig of the assurance service specifically only allows the role of user to access the endpoints, not the admin itself:
 
-  ![image.png](uploads/7706a8a9469ed8eff07a766756ace51b/image.png)
+  ![image](https://github.com/user-attachments/assets/926463f1-90a1-48d5-939a-4d4f5825c6bf)
 
   As we do not have a formal specification for this system, we cannot tell whether this was done intentionally or not. Depending on the security policy of the application, there could be cases where even administrators should have restricted access to specific endpoints for security or compliance reasons.
 
@@ -710,11 +711,11 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → Instead of
 
-  ![image.png](uploads/74e04b7d20db306163afd4670d7b0917/image.png)
+  ![image](https://github.com/user-attachments/assets/25fb4838-fa62-42ac-bcd3-837745583ddf)
 
   The if statement should be:
 
-  ![image.png](uploads/feff57aa2b1c77e8590ff8beb1200d00/image.png)
+  ![image](https://github.com/user-attachments/assets/0b477df0-2d12-4b2b-8af2-10fb9756c74e)
 
   Otherwise the implementation will not make sense logically.
 - **:green_circle: \[F18b\] POST /api/v1/orderOtherService/orderOther/refresh**
@@ -726,11 +727,11 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → Instead of
 
-  ![image.png](uploads/a3573b8ea26db68018f093d0d5709741/image.png)
+  ![image](https://github.com/user-attachments/assets/25fb4838-fa62-42ac-bcd3-837745583ddf)
 
   The if statement should be:
 
-  ![image.png](uploads/4bb32e1c167b091d2c5bbbfbea7846e0/image.png)
+  ![image](https://github.com/user-attachments/assets/0b477df0-2d12-4b2b-8af2-10fb9756c74e)
 
   Otherwise the implementation will not make sense logically.
 - **:red_circle: POST /api/v1/userservice/users/register**
@@ -742,11 +743,11 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   → This does not seem to be the case. It is correct that when the userID is empty, the user service creates one itself:
 
-  ![image.png](uploads/cae8a7758b185ed01eaf2baf52a9d863/image.png){width="311" height="117"}
+  ![image](https://github.com/user-attachments/assets/8853d062-9d91-4efb-ab8c-8784d06d1812)
 
   The user service will then however call the auth service with the newly assigned userId:
 
-  ![image.png](uploads/9b8d1582c6c5846d91af870d880ad1a2/image.png)
+  ![image](https://github.com/user-attachments/assets/0ad3f40b-8a4d-428c-b210-2ad16432fb00)
 
   There is also no such line of code as in the snipped above, where a new UUID is generated, in the ts-auth-service. Therefore, this is a **NON-FAULT**.
 - **:green_circle: \[F9\] GET /api/v1/securityservice/securityConfigs/{accountId}**
@@ -773,7 +774,7 @@ on   >>>
 
   → Root cause of this issue is within the travel service, NOT in food service. When route service in incapable of finding a route, it fails and will return null. The travel service however will configure an empty Route, which it cannot handle:
 
-  ![image.png](uploads/86c86281e5039bbc699bab483da37d8c/image.png){width="677" height="191"}
+  ![image](https://github.com/user-attachments/assets/b7bd4219-4799-45d4-b934-b4d435fd16d9)
 - **:red_circle: \[F42\] GET /api/v1/foodservice/foods/{date}/{startStation}/{endStation}/{tripId}**
 
   >>>
@@ -908,9 +909,9 @@ on   >>>
 
   >>>
 
-  → The explanation is wrong in my opinion. The implementation **does** correctly identify duplicate order based on **all** relevant fields. This is because the implementation uses .contains(order), which internally checks each value within the order and compares it with each element in the list of accountOrders.
-
-  ![image.png](uploads/f4272ef3dc39da95b47e3ae4058f024e/image.png)
+  → The explanation seems to be incorrect. The implementation **does** correctly identify duplicate order based on **all** relevant fields. This is because the implementation uses .contains(order), which internally checks each value within the order and compares it with each element in the list of accountOrders.
+ 
+  ![image](https://github.com/user-attachments/assets/e4d039a8-4801-4908-8caf-330a42f3647a)
 
   The reason this test fails (and is presumably the reason why the author assumed that this service does not check for all relevant fields) is because the author of the test mistakenly did not fully configure the passed order for the requestBody. When at least one value of that Order object is null, a NullPointerException will be called when executing `.contains(order)`. This is because internally of that method, the service will try to execute `null.equals(...)` .
 
@@ -928,9 +929,9 @@ on   >>>
 
   >>>
 
-  → The explanation is wrong in my opinion. The implementation **does** correctly identify duplicate order based on **all** relevant fields. This is because the implementation uses .contains(order), which internally checks each value within the order and compares it with each element in the list of accountOrders.
+  → The explanation seems to be incorrect. The implementation **does** correctly identify duplicate order based on **all** relevant fields. This is because the implementation uses .contains(order), which internally checks each value within the order and compares it with each element in the list of accountOrders.
 
-  ![image.png](uploads/87f5fd3ad57bdd98d714c4ca4704c03a/image.png)
+  ![image](https://github.com/user-attachments/assets/7253101f-e02e-4a81-babb-71649fa2bdfc)
 
   The reason this test fails (and is presumably the reason why the author assumed that this service does not check for all relevant fields) is because the author of the test mistakenly did not fully configure the passed order for the requestBody. When at least one value of that Order object is null, a NullPointerException will be called when executing `.contains(order)`. This is because internally of that method, the service will try to execute `null.equals(...)` .
 
@@ -972,7 +973,7 @@ on   >>>
   >>>
   _this endpoint does not work as expected because the create method in service class is using_
 
-  ![image.png](uploads/f097a934c9a3ad5363dfcfb08ddc92d8/image.png){width="442" height="36"}
+  ![image](https://github.com/user-attachments/assets/c30c5589-b487-4140-bf74-ece7b4975ecd)
 
   _to determine if the station already exists. However, findById returns an Optional, meaning that if there is no element in the database that matches the ID, it will return Optional.empty instead of null. \[…\]_
 
@@ -982,7 +983,7 @@ on   >>>
   >>>
   _this endpoint does not work as expected because the create method in service class is using_
 
-  ![image.png](uploads/f5ab9454ad7aac7a80883b0a17f4b05a/image.png){width="448" height="34"}
+  ![image](https://github.com/user-attachments/assets/6ba03410-6a7c-4129-8187-29f0ed46b587)
 
   _to determine if the station already exists. However, findById returns an Optional, meaning that if there is no element in the database that matches the ID, it will return Optional.empty instead of null. \[…\]_
 
@@ -992,7 +993,7 @@ on   >>>
   >>>
   _this endpoint does not work as expected because the create method in service class is using_
 
-  ![image.png](uploads/55ec0c1a87639626ff41b87f0e9c5e77/image.png){width="453" height="39"}
+  ![image](https://github.com/user-attachments/assets/1bb420d8-306e-4d69-9b5e-c9598ac02675)
 
   _to determine if the station already exists. However, findById returns an Optional, meaning that if there is no element in the database that matches the ID, it will return Optional.empty instead of null. \[…\]_
 
@@ -1010,7 +1011,7 @@ on   >>>
   >>>
   _this endpoint does not work as expected because the create method in service class is using_
 
-  ![image.png](uploads/e229909a241491d94aa45af4a7f9099d/image.png){width="541" height="29"}
+  ![image](https://github.com/user-attachments/assets/cfc66add-c162-4bb0-8cfa-72e9faf5e410)
 
   _to determine if the station already exists. However, findById returns an Optional, meaning that if there is no element in the database that matches the ID, it will return Optional.empty instead of null. \[…\]_
 
@@ -1020,7 +1021,7 @@ on   >>>
   >>>
   _this endpoint does not work as expected because the create method in service class is using_
 
-  ![image.png](uploads/f77403c963e595963344babba908c2bc/image.png){width="549" height="35"}
+  ![image](https://github.com/user-attachments/assets/c84cd889-aa89-41dc-8f4f-13bb68e6f3d4)
 
   _to determine if the station already exists. However, findById returns an Optional, meaning that if there is no element in the database that matches the ID, it will return Optional.empty instead of null. \[…\]_
 
@@ -1030,7 +1031,7 @@ on   >>>
   >>>
   _this endpoint does not work as expected because the create method in service class is using_
 
-  ![image.png](uploads/664bf97a8149230a0f4f107cf87a5c92/image.png){width="428" height="34"}
+  ![image](https://github.com/user-attachments/assets/9a20e45f-9d16-476b-95d2-566e97264a54)
 
   _to determine if the station already exists. However, findById returns an Optional, meaning that if there is no element in the database that matches the ID, it will return Optional.empty instead of null. \[…\]_
 
@@ -1062,7 +1063,7 @@ on   >>>
 
   → when route service in incapable of finding a route, it fails and will return null. The travel service however will configure an empty Route, which which will lead to a check whether the list of returned routes is empty to always be false:
 
-  ![image.png](uploads/a3908b1767dab61ffc62b7cffd13174f/image.png)
+  ![image](https://github.com/user-attachments/assets/832f541f-8c05-4c4e-b44b-0943ad7eafbb)
 - **:green_circle: \[F4d\] POST api/v1/travelservice/trips/routes**
 
   >>>
@@ -1235,7 +1236,7 @@ on   >>>
   >>>
   _The Implementation of the service generally contains some return statements that cannot be reached. For example, the service checks the status of the order:_
 
-  ![image.png](uploads/4948794d49f3cef6e6a6ff40e384fed3/image.png){width="828" height="238"}
+  ![image](https://github.com/user-attachments/assets/41a448fe-503d-40e2-841d-8c832ff0a8d3)
 
   _Although beforehand, it returns status code 0 with msg “you order not suitable to rebook” if the status is not equal to PAID. Therefore, none of these responses can be returned._
 
@@ -1281,7 +1282,7 @@ on   >>>
 
   → when route service in incapable of finding a route, it fails and will return null. The travel service however will configure an empty Route, which which will lead to a check whether the list of returned routes is empty to always be false:
 
-  ![image.png](uploads/d5c96c991c9d9d0415b661a4d6cebef2/image.png)
+  ![image](https://github.com/user-attachments/assets/832f541f-8c05-4c4e-b44b-0943ad7eafbb)
 - :red_circle: **ts-user-service calling other services**
 
   >>>
