@@ -49,7 +49,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → This test was written with consideration of what the ts-travel-service does. If we do not know that the travel service has an issue and therefore always returns status 1, all tests for the admintravel service would pass, because this endpoint was implemented correctly. Therefore, this is **NO ISSUE** for the admintravel service specifically.
+  → This test was written with consideration of what the ts-travel-service does. If we do not know that the travel service has an issue and therefore always returns status 1, all tests for the admintravel service would pass, because this endpoint was implemented correctly. Therefore, this is a **NON-FAULT** for the admintravel service specifically.
 - :green_circle: **\[F2\] POST /api/v1/auth**
 
   >>>
@@ -157,7 +157,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → The Spring Data JPA will perform an update if an entity with the same ID already exists. Therefore, it is fine to create a new object and save it, as long as it has the same ID, which is the case here. **NO ISSUE**.
+  → The Spring Data JPA will perform an update if an entity with the same ID already exists. Therefore, it is fine to create a new object and save it, as long as it has the same ID, which is the case here. Therefore, this is a **NON-FAULT**.
 - **:green_circle: \[F5a\] DeleteTrain**
 
   >>>
@@ -580,7 +580,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → The travel service is implemented to only ever return an ArrayList. I don’t see how anything else but an ArrayList can be returned without altering the source code. Therefore, NO ISSUE.
+  → The travel service is implemented to only ever return an ArrayList. Without altering the source code, it is not possible for the service to return anything else but an ArrayList. Therefore, this is a **NON-FAULT**.
 - **:green_circle: \[F18a\] POST /orderservice/order/query**
 
   >>>
@@ -634,7 +634,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This isn’t a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
+  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This is not a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
 - **:green_circle: \[F4a\] POST /foodmapservice/foodstores**
 
   >>>
@@ -667,7 +667,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → I believe what is meant here is this specific line of code in the implementation of the travel services:
+  → Presumably, what is meant here is this specific line of code in the implementation of the travel services:
 
   ![image.png](uploads/e1cb34f3f19a979dd9d3fb7f82db7ca4/image.png)
 
@@ -716,7 +716,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   ![image.png](uploads/feff57aa2b1c77e8590ff8beb1200d00/image.png)
 
-  Otherwise the implementation won’t make sense logically.
+  Otherwise the implementation will not make sense logically.
 - **:green_circle: \[F18b\] POST /api/v1/orderOtherService/orderOther/refresh**
 
   >>>
@@ -732,7 +732,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   ![image.png](uploads/4bb32e1c167b091d2c5bbbfbea7846e0/image.png)
 
-  Otherwise the implementation won’t make sense logically.
+  Otherwise the implementation will not make sense logically.
 - **:red_circle: POST /api/v1/userservice/users/register**
 
   >>>
@@ -748,7 +748,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   ![image.png](uploads/9b8d1582c6c5846d91af870d880ad1a2/image.png)
 
-  There is also no such line of code as in the snipped above, where a new UUID is generated, in the ts-auth-service. Therefore, this is NO ISSUE.
+  There is also no such line of code as in the snipped above, where a new UUID is generated, in the ts-auth-service. Therefore, this is a **NON-FAULT**.
 - **:green_circle: \[F9\] GET /api/v1/securityservice/securityConfigs/{accountId}**
 
   >>>
@@ -760,13 +760,12 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 - **:red_circle: GET /api/v1/cancelservice/cancel/{orderId}/{loginId}**
 
   >>>
-  _”The result of the drawback request to the inside-payment-service does not change the returned status.”_
+  _”The result of the drawback request o the inside-payment-service does not change the returned status.”_
+on   >>>
 
-  >>>
-
-  → We don’t know the specification of the system. You could argue that some order just cannot be drawn back, but you still want the cancellation process to be successful (f.e. when the order is canceled too late or simply cannot be refunded)
+  → As the system lacks a formal specification, you could argue that some order just cannot be drawn back, but you still want the cancellation process to be successful (e.g., when the order is canceled too late or simply cannot be refunded)
 - **:green_circle: \[F6\] GET /api/v1/foodservice/foods/{date}/{startStation}/{endStation}/{tripId}**
-
+,
   >>>
   _”Travel service returns empty route even though the route service returns failure, therefore it causes exception on this endpoint.”_
 
@@ -821,7 +820,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This isn’t a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
+  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This is not a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
 - **:green_circle: \[F13\] POST /api/v1/basicservice/basic/travel**
 
   >>>
@@ -861,7 +860,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This isn’t a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
+  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This is not a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
 - **:green_circle: \[F4a\] POST /api/v1/foodmapservice/foodstores**
 
   >>>
@@ -877,7 +876,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → Cannot find the described issue. As tests do not fail locally, and the description itself is not very helpful, this mention was deemed as no fault.
+  → As tests do not fail locally, and the description itself is not very helpful, this mention was deemed as no fault.
 - **:green_circle: \[F4a\] GET /api/v1/foodmapservice/trainfoods/{tripId}**
 
   >>>
@@ -967,7 +966,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This isn’t a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
+  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This is not a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
 - **:green_circle: \[F5b\] POST api/v1/stationservice/stations**
 
   >>>
@@ -1118,7 +1117,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This isn’t a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
+  → repository.delete is performed before the check whether the object exists, always resulting in “Delete Successful”. This is not a mistake itself, because when no object exists, nothing happens when repository.delete is called. It is however odd to always respond with a successful delete, even when nothing was deleted.
 - **:red_circle: GET /api/v1/cancelservice/cancel/{orderId}/{loginId}**
 
   >>>
@@ -1158,7 +1157,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → BigDecimal library is used incorrectly. This causes a service dependent on an if-condition to be never true. However, I don’t see why this issue justifies not writing an integration test for.
+  → BigDecimal library is used incorrectly. This causes a service dependent on an if-condition to be never true. However, we do not see why this issue justifies not writing an integration test for.
 - **:purple_circle: \[S1\] POST /api/v1/orderOtherService/orderOther**
 
   >>>
@@ -1248,7 +1247,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → The test case related to this description fails because “Success” is expected, but null is returned. Null is returned because when the seat service is unavailable, attempting to call this service results in a raised exception, which triggers the fallback response. Judging the nature of the fallback response, this is either intended or not. For this particular quote it seems that there has been a confusion with how the service behaves when the fallback response is triggered. Therefore, this mention is deemed as **NO ISSUE**
+  → The test case related to this description fails because “Success” is expected, but null is returned. Null is returned because when the seat service is unavailable, attempting to call this service results in a raised exception, which triggers the fallback response. Judging the nature of the fallback response, this is either intended or not. For this particular quote it seems that there has been a confusion with how the service behaves when the fallback response is triggered. Therefore, this mention is deemed as a **NON-FAULT**
 - **:red_circle: POST /api/v1/routeplanservice/routePlan/cheapestRoute**
 
   >>>
@@ -1256,7 +1255,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → The test case related to this description fails because “Success” is expected, but null is returned. Null is returned because when the seat service is unavailable, attempting to call this service results in a raised exception, which triggers the fallback response. Judging the nature of the fallback response, this is either intended or not. For this particular quote it seems that there has been a confusion with how the service behaves when the fallback response is triggered. Therefore, this mention is deemed as **NO ISSUE**
+  → The test case related to this description fails because “Success” is expected, but null is returned. Null is returned because when the seat service is unavailable, attempting to call this service results in a raised exception, which triggers the fallback response. Judging the nature of the fallback response, this is either intended or not. For this particular quote it seems that there has been a confusion with how the service behaves when the fallback response is triggered. Therefore, this mention is deemed as a **NON-FAULT**
 - **:green_circle: \[F9a\] POST /api/v1/preserveservice/preserve**
 
   >>>
@@ -1290,7 +1289,7 @@ Mentions are marked in quotes. If needed, an additional explanation was provided
 
   >>>
 
-  → Treating an endpoint as void (even if called endpoint returns some data) is **NO ISSUE**. It was likely also done on purpose here.
+  → Treating an endpoint as void (even if called endpoint returns some data) is a **NON-FAULT**. It was likely also done on purpose here.
 - **:green_circle: \[F16\] ts-preserve-service \[F16a\] / preserve-other-service \[F16b\]**
 
   >>>
