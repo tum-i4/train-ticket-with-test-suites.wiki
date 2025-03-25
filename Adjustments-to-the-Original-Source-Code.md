@@ -2,7 +2,7 @@
 
 We created new entities and added them to the database if additional data for integration tests were required. Within each `InitData` class that required additional data, we created a utility method and named it after the service that requires this data for integration testing. For instance, the `ts-travel-service` needed to have additional data on service startup to allow for a successfully running test in the `ts-preserve-service`, we added a utility method called `insertForPreserve()` in the `InitData` class of the `ts-travel-service`:
 
-![image.png](uploads/1e36fb73f3d5e989f134f01a008beb8a/image.png){width="667" height="607"}
+![image](https://github.com/user-attachments/assets/e63d68c6-d9d4-4e32-bb5b-75d334aeba51)
 
 Besides the `ts-travel-service`, we also added startup data initialization methods to the following services:
 
@@ -25,7 +25,7 @@ F5 involves an incorrect null-check with an Optional return type in the `ts-trai
 
 We were able to resolve this blocker without directly addressing F5 by altering the `InitData` classes in question to directly save their entities to the database instead of invoking the faulty create service method:
 
-![image.png](uploads/d7fdaf3afc2cb773ec52efc5792f4f8f/image.png){width="606" height="190"}
+![image](https://github.com/user-attachments/assets/d71d3273-f3ce-49fe-a521-deba1c32a7ad)
 
 This way, the `ts-train-service` and `ts-station-service` contain elements in their database, which will be used as testing data from other services, without actually altering the implementation of these services.
 
@@ -37,7 +37,7 @@ Without appropriate annotations or implementation for manual date transformation
 
 As these endpoints containing dates are invoked regularly by other services, this fault would lead to failing integration tests for a majority of services. We resolved this fault by changing the `Date` object as path variable to a string, and then manually convert that string to a date object before invoking the service implementation:
 
-![image.png](uploads/f63881a4bae8a226845b78f8ad7e0308/image.png){width="774" height="245"}
+![image](https://github.com/user-attachments/assets/8779df37-a45e-4f9e-a8d9-5c3c4c821ffe)
 
 Resolving F9 was part of a single commit that can be viewed [here](https://gitlab.lrz.de/marcel_skalski/train-ticket/-/commit/d7a5defbde6bf6dfead1067e89cd88d64880b3c5).
 
@@ -47,7 +47,7 @@ The fallback method in the controller class of the `ts-user-service` returns `Ht
 
 Therefore, this mismatch had to be resolved by changing the return value fo the fallback response from `HttpEntity` to `ResponseEntity<Response>` in the `UserController` class:
 
-![image.png](uploads/36706104cedac84f0db2e87215b71fe4/image.png){width="480" height="120"}
+![image](https://github.com/user-attachments/assets/aa5862a6-5e01-4903-8371-fc5589055f47)
 
 ### Resolving F16
 
@@ -55,4 +55,4 @@ The timeout values in the controller classes of the `ts-preserve-service` and th
 
 Therefore, in order to be able to test both services fully, the timeout value within both controller classes has been increased from 5000 milliseconds to 20000 milliseconds:
 
-![image.png](uploads/bddcb50af5eaac41e1543a087cd1d932/image.png){width="720" height="137"}
+![image](https://github.com/user-attachments/assets/fb6c1987-b326-4554-9391-63e06222eebd)
