@@ -174,7 +174,7 @@ The following list highlights all test cases that uncovered each fault, along wi
 
   `FAILING_testDeleteConfigAuthMissingAuthorization()` → Edge Case
 
-  `FAILING_testDeleteConfigAuthUser()` Edge Case
+  `FAILING_testDeleteConfigAuthUser()` → Edge Case
 
   `FAILING_testPostCreateConfigAuthMissingAuthorization()` → Edge Case
 
