@@ -148,7 +148,7 @@ The following list highlights all test cases that uncovered each fault, along wi
 
   `FIXED_PREVIOUSLY_FAILING_testSaveUserIdAlreadyExists()` → Edge Case
 
-  `FIXED_PREVIOUSLY_FAILING_testSaveUserNameAlreadyExists()` → EdgeCase
+  `FIXED_PREVIOUSLY_FAILING_testSaveUserNameAlreadyExists()` → Edge Case
 - **F12: Edge case**
 
   `FAILING_testPostCreateAdminOrderAlteredURL()` → Edge Case
