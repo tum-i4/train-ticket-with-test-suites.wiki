@@ -10,6 +10,7 @@
   * Faults with multiple Occurrences within a Single Service
 * [Fault Classification](./Fault-Classification)
   * [Zhou et al.](./Zhou-et-al.)
+  * [Waseem et al.](./Waseem-et-al.)
 * [Commit History Analysis](./Commit-History-Analysis)
 * [Dependency Test Cases and Detected Faults](Dependency-Test-Cases-and-Detected-Faults)
 * [Adjustments to the Original Source Code](Adjustments-to-the-Original-Source-Code)
