@@ -1,5 +1,3 @@
-## Waseem et al.
-
 Taxonomy of issues in microservice systems.
 
 | Fault ID | Fault Description | Category | Sub-Category | Type of Issue |
