@@ -4,7 +4,7 @@
   * Initial Selection (Excluded Test Cases During Initial Selection)
   * Breakdown of Test Cases per Service
 * [Fault Identification](./Fault-Identification)
-  * Fault Mentions of Teams and Our Evaluation
+  * [Fault Mentions of Teams and Our Evaluation](./Fault-Identification#fault-mentions-of-teams-and-our-evaluation)
   * Identified Faults
   * Faults with multiple Occurrences within a Single Service
 * Fault Classification
