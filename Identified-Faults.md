@@ -212,6 +212,30 @@ IllegalArgumentException [51]. This fault occurs in the ts-assurance-service (F2
 ts-security-service (F27b), ts-auth-service (F27c), ts-food-service (F27d), ts-
 order-other-service (F27e), and ts-order-service (F27f).
 
+# Faults with Multiple Occurrences within a Single Service
+
+If the same fault occurred across multiple **different** services, we counted these faults separately by appending a letter after the fault number (e.g., F5a occurs in the `ts-train-service`, while the same fault occurring in the `ts-station-service` is labeled with F5b)
+
+However, we did not label faults occurring multiple times **within the same service**. Instead, we noted each fault that occurred multiple times in the same service and counted its occurrences. The following faults occurred multiple times **within the same service**:
+
+* F1a → 2 times
+* F4a → 2 times
+* F4b → 3 times
+* F5a → 3 times
+* F5b → 3 times
+* F8b → 3 times
+* F9a → 2 times
+* F9b → 3 times
+* F22 → **?\*** times
+* F27a → 2 times
+* F27d → 2 times
+* F27e → 7 times
+* F27f → 7 times
+
+All unmentioned faults only occurred once within the same service.
+
+(\*): F22 is a system-wide fault without a single specific service to blame. As a result, it is challenging to determine the exact number of occurrences, not just within the same service but also across multiple services. The fault likely originates from the `SecurityConfig` classes in each service, which suggests that it likely occurs only once within each service.
+
 
 
 
