@@ -1,6 +1,6 @@
 We initially identified a total of 51 faults in the TrainTicket system. However, we
 found that the same fault often occurred across multiple services. Using our naming
-convention as detailed in Section 4.3.2, we assigned the same number to identical fault types
+convention, we assigned the same number to identical fault types
 across services and differentiated their occurrences with letter suffixes (e.g., F5a and
 F5b). Without considering these letter suffixes, we arrive at 27 distinct faults.
 
