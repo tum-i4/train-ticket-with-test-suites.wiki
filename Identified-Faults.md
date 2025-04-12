@@ -8,7 +8,7 @@ This section describes these 27 distinct faults, including a mention of the serv
 affected by each. Where necessary, we have included simplified code snippets from the
 source code to better illustrate the faults.
 
-## F1: Responses contain wrong status codes
+## F1: Wrong status codes in HTTP responses
 The system uses integer values to represent HTTP response statuses (1 for success, 0
 for failure). However, the endpoints of the ts-travel2-service (F1a) and ts-travel-
 service (F1b) consistently return a status of 1, regardless of whether the response is
@@ -20,7 +20,7 @@ as the service checks the length of the password after encoding it with password
 Since the encoded password consistently exceeds the six-character minimum, an error
 indicating that the password is too short is never thrown.
 
-## F3: Overwriting combined responses
+## F3: Overwriting intead of combining results
 The ts-admin-travel-service combines the results of the ts-travel-service and
 ts-travel2-service to a list. However, instead of correctly appending the results of
 each service to the list, the results of the first service are overwritten with the results
@@ -36,7 +36,7 @@ appears in the ts-food-map-service (F4a), ts-inside-payment-service (F4b), ts-
 travel2-service (F4c), ts-travel-service (F4d), ts-rebook-service (F4e), and ts-
 order-other-service (F4f).
 
-## F5: Incorrect null-checks on optionals
+## F5: Incorrect null-checks on Optionals objects
 Performing a null-check on repository methods that return Optional. When these
 methods find no results, Optional.empty() is returned instead of null [45], meaning
 null-check conditions consistently evaluate to false. This fault recurs in the ts-train-
@@ -51,7 +51,9 @@ the results of this endpoint are subsequently null-checked, the service will inc
 treat the default route as valid, causing unexpected behavior (e.g., a successful response
 for a route that does not exist).
 
-## F7: Index conflict with ConsignPrice objects
+![image](https://github.com/user-attachments/assets/de124584-cf55-4258-8b29-5782448242e5)
+
+## F7: Index conflict with ConsignPrice objects in database
 ConsignPrice objects have an index as an attribute. When creating a new ConsignPrice
 object, the ts-consign-price-service consistently assigns an index value of 0 before
 saving the object to the database. However, when multiple ConsignPrice objects share
@@ -64,14 +66,14 @@ Certain services, including ts-assurance-service (F8a), ts-consign-price-service
 null-checks before accessing and utilizing objects that might be null, which can trigger
 a NullPointerException that goes unhandled.
 
-## F9: Improper date handling in path variables
+## F9: Improper date handling in URL path variables
 Endpoints of ts-order-service (F9a) and ts-order-other-service (F9b) accept a
 Date object as parameter in the URL path. However, the system treats all path parame-
 ters as strings and cannot convert arguments into Date objects without an annotation
 such as @DateTimeFormat to declare the field as convertable [46]. Consequently, an
 IllegalArgumentException arises whenever date values are passed in requests.
 
-## F10: Misuse of Date constructor
+## F10: Misuse of java.util.Date constructor
 The ts-cancel-service constructs a java.util.Date object by passing a year, month,
 day, hour, minute, and second as arguments. However, the year of the initialized
 Date object is calculated by subtracting 1900 from the passed year [47], which was
@@ -84,7 +86,7 @@ The fallback method in the controller class of the ts-user-service returns HTTPE
 while other methods in the same context return ResponseEntity<Response>. This
 mismatch causes a compile-time error when the service is executed.
 
-## F12: Improper security configuration
+## F12: Publicly accessible admin paths due to improper security configuration
 The restriction of access to specific endpoints was not configured to account for the
 presence of trailing slashes at the end of the path. As a result, an endpoint restricted
 to administrators - e.g., POST /api/v1/orderservice/order/admin - becomes publicly
@@ -105,10 +107,14 @@ neither stored nor assigned within the service:
 As a result, BigDecimal objects remain unchanged after calling the add method, leading
 to unintended behavior of the service.
 
+![image](https://github.com/user-attachments/assets/74677bcc-dbf2-49b0-8779-fe5a38bcec2f)
+
 ## F15: Improper ordering of security matchers
 The SecurityConfig classes of microservices configure the required authorization
 for specific endpoints. The following simplified example demonstrates how such
 authorization can be configured:
+
+![image](https://github.com/user-attachments/assets/a48fb08b-f1ff-403e-93fa-0b20a8fc23a8)
 
 In this example, the access to POST /api/v1/stationservice/stations is configured
 to only be accessible to administrators. permitAll() grants unrestricted access to all
@@ -149,6 +155,8 @@ values should be reused, while cookies with missing values require a generation 
 new one), as the current behavior leads to an unhandled exception when the cookieId,
 which is null, is used.
 
+![image](https://github.com/user-attachments/assets/afb77350-a58c-49ff-88df-997090c10187)
+
 ## F20: Missing isEmpty-check on response data
 In both the ts-order-service (F20a) and the ts-order-other-service (F20b), the
 returned list of Station objects from the called ts-station-service is accessed without
@@ -159,6 +167,9 @@ arises when the list contains no stations.
 The ts-seat-service contains a while-loop that repeatedly checks if a generated
 integer value called seat is already present in Set<Ticket> soldTickets. Specifically,
 the loop executes the following condition:
+
+![image](https://github.com/user-attachments/assets/44433ed7-ab5e-445d-a678-8483d090d9e5)
+
 If the generated seat number is contained within the set soldTickets, a new value is
 randomly assigned to seat within a specified range. However, if all possible values for
 seat within range are already occupied (i.e., all values within rand.nextInt(range)
@@ -180,11 +191,14 @@ insufficient permissions [50].
 ## F23: Wrong order of if-conditions
 In the ts-rebook-service, a more general if condition is implemented before more
 specific conditions, causing the latter conditions to become unreachable.
+
+![image](https://github.com/user-attachments/assets/f26e7e61-27e3-4961-a6ed-73eb1279198a)
+
 Following this example, if the status is equal to two, the specific response should be
 expected. However, as the first condition evaluates to true beforehand, the function
 exits immediately, leading to the subsequent code never being executed.
 
-## F24: Incorrect HTTP method
+## F24: Incorrect HTTP method in HTTP request
 The deleteOrder() method inside the ts-rebook-service is intended to send a DELETE
 request to the endpoint /api/v1/orderservice/order/{orderID}. However, this end-
 point was incorrectly configured to use the HTTP method POST instead of DELETE,
@@ -206,6 +220,9 @@ DELETE endpoint of this service can be incorrectly accessed without authorizatio
 ## F27: Missing check for UUID in path variable
 Certain endpoints take a UUID as a string from the URL path but do not confirm whether
 the provided argument is a valid UUID before conversion:
+
+![image](https://github.com/user-attachments/assets/3acfdcd2-7e72-4f44-83c6-18f5257a5789)
+
 In this example, if a request is sent to this endpoint with a string as a path variable that
 cannot be transformed to a UUID, the UUID.fromString method will throw an unhandled
 IllegalArgumentException [51]. This fault occurs in the ts-assurance-service (F27a),
