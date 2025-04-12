@@ -7,7 +7,7 @@
   * [Fault Mentions of Teams and Our Evaluation](./Fault-Identification#fault-mentions-of-teams-and-our-evaluation)
   * [Identified Faults](./Identified-Faults)
   * [Faults with multiple Occurrences within a Single Service](./Identified-Faults#faults-with-multiple-occurrences-within-a-single-service)
-* Fault Classification
+* **Fault Classification**
   * [Zhou et al.](./Zhou-et-al.)
   * [Waseem et al.](./Waseem-et-al.)
   * [Silva et al.](./Silva-et-al.)
