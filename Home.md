@@ -1,5 +1,3 @@
-## Introduction
-
 ## Supplementary Material
 * [Test Suite Creation](./Test-Suite-Creation)
   * [Initial Selection (Excluded Test Cases During Initial Selection)](./Test-Suite-Creation#initial-selection---excluded-test-cases-from-the-selected-team)
