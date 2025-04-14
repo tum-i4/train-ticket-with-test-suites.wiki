@@ -15,3 +15,5 @@
 * [Commit History Analysis](./Commit-History-Analysis)
 * [Dependency Test Cases and Detected Faults](Dependency-Test-Cases-and-Detected-Faults)
 * [Adjustments to the Original Source Code](Adjustments-to-the-Original-Source-Code)
+* [Identified Untypical Design Decisions](Identified-Untypical-Design-Decisions)
+* [Special Fallback Issue](Special-Fallback-Issue)
