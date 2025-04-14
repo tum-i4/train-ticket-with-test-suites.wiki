@@ -94,7 +94,7 @@ The incorrect order of antMatchers grants unauthorized access to protected endpo
 
 ### F16: Exception Handling → Communication Exception → Timeout Error
 
-In F16, the service times out due to an insufficient timeout value being configured. As the service executes and returns its expected result when given enough time, the fault is solely related to the timeout and fits most accurately to the issue type Timeout Error within the Category Exception Handling. It is important to note that, although Waseem et al. did not explicitly include the issue type Timeout Value in the original taxonomy, this issue type was used within their replication package to assign specific issues.
+In F16, the service times out due to an insufficient timeout value being configured. As the service executes and returns its expected result when given enough time, the fault is solely related to the timeout and fits most accurately to the issue type Timeout Error within the Category Exception Handling. It is important to note that although Waseem et al. did not explicitly include the issue type Timeout Value in the original taxonomy, this issue type was used within their replication package to assign specific issues.
 
 ### F17: Technical Debt → Code Debt → $${\color{magenta}Insufficient \space Value \space Validation}$$
 
@@ -118,7 +118,7 @@ In F21, a while-loop can run indefinitely if all possible seat values are alread
 
 ### F22: Technical Debt → Code Debt → Inconsistent Code
 
-F22 involves incorrectly returning a status code of 403 (Forbidden) when it should be 401 (Unauthorized). Since both status codes are security-related responses, F22 could be classified as an Security Issue. However, depending on the interpretation of Inconsistent Code, it could also be argued that returning an incorrect status code is inconsistent with the established HTTP protocol standard. In this case, F22 was classified under Technical Debt → Code Debt → Inconsistent Code.
+F22 involves incorrectly returning a status code of 403 (Forbidden) when it should be 401 (Unauthorized). Since both status codes are security-related responses, F22 could be classified as a Security Issue. However, depending on the interpretation of Inconsistent Code, it could also be argued that returning an incorrect status code is inconsistent with the established HTTP protocol standard. In this case, F22 was classified under Technical Debt → Code Debt → Inconsistent Code.
 
 ### F23: Technical Debt → Code Debt → $${\color{magenta}Logic \space Sequence \space Error}$$
 
@@ -134,7 +134,7 @@ Similar to F18, F25 arises from an incorrect comparison, where the service compa
 
 ### F26: Security Issue → Authorization → Handling Authorization Header
 
-An authorization rule is applied to an incorrect endpoint path, making the actual path accessible without restriction. Like F12 and F15, this fault is authorization-related and was most accuratel classified to Security Issue → Authorization → Handling Authorization Header.
+An authorization rule is applied to an incorrect endpoint path, making the actual path accessible without restriction. Like F12 and F15, this fault is authorization-related and was most accurately classified as a Security Issue → Authorization → Handling Authorization Header.
 
 ### F27: Technical Debt → Code Debt → $${\color{magenta}Insufficient \space Value \space Validation}$$
 
