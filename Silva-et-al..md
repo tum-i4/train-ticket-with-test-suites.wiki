@@ -2,8 +2,8 @@ Taxonomy of faults in microservice systems and their association with non-functi
 
 | Fault ID | Fault Description | Silva et al. Sub-Category | Fault | Characteristic |
 |----------|------------------|---------------------------|-------|---------------|
-| F1  | Wrong status codes in HTTP responses | Analysability | **Invalid Response Data Fault** | Maintainability |
-| F2  | Incorrect password-length validation | Confidentiality | **Insufficient Credentials Accepted** | Security |
+| F1  | Wrong status codes in HTTP responses | Analysability | $${\color{magenta}Invalid \space Response \space Data}$$ | Maintainability |
+| F2  | Incorrect password-length validation | Confidentiality | $${\color{magenta}Insufficient \space Credentials \space Accepted}$$ | Security |
 | F3  | Overwriting instead of combining results | Functional Completeness | Internal Fault | Implementation |
 | F4  | Incorrect `null`-checks on collections | Functional Completeness | Internal Fault | Implementation |
 | F5  | Incorrect `null`-checks on `Optional` objects | Functional Completeness | Internal Fault | Implementation |
@@ -12,25 +12,25 @@ Taxonomy of faults in microservice systems and their association with non-functi
 | F8  | Missing null-checks leading to an unhandled `NullPointerException` | Functional Completeness | Internal Fault | Implementation |
 | F9  | Improper date handling in URL path variables | Functional Completeness | Internal Fault | Implementation |
 | F10 | Misuse of `java.util.Date` constructor | Functional Completeness | Internal Fault | Implementation |
-| F11 | Inconsistent return types in fallback methods | Analysability | **Invalid Response Data Fault** | Maintainability |
-| F12 | Publicly accessible admin paths due to improper security configuration | Authenticity | **Faulty Authorization** | Security |
+| F11 | Inconsistent return types in fallback methods | Analysability | $${\color{magenta}Invalid \space Response \space Data \space Fault}$$  | Maintainability |
+| F12 | Publicly accessible admin paths due to improper security configuration | Authenticity | $${\color{magenta}Faulty \space Authorization}$$  | Security |
 | F13 | Invalid endpoint call for empty path variables | Analysability | Invalid Request Data Fault | Maintainability |
 | F14 | Incorrect usage of `BigDecimal.add` | Functional Completeness | Internal Fault | Implementation |
-| F15 | Improper ordering of security matchers | Authenticity | **Faulty Authorization** | Security |
+| F15 | Improper ordering of security matchers | Authenticity | $${\color{magenta}Faulty \space Authorization}$$  | Security |
 | F16 | Insufficient timeout settings | Temporal Behavior | Long Response Time | Service Discovery |
 | F17 | Misconfigured initialization data | Integrity | Not Validating Input/Data | Security |
 | F18 | Comparing `travelDate` to the wrong field | Functional Completeness | Internal Fault | Implementation |
 | F19 | Reversed logic for cookie validation | Functional Completeness | Internal Fault | Implementation |
 | F20 | Missing `isEmpty`-check on response data | Integrity | Not Validating Input/Data | Security |
 | F21 | Potentially infinite loop in seat assignment | Functional Completeness | Internal Fault | Implementation |
-| F22 | Incorrect status code for missing authorization | Analysability | **Invalid Response Data Fault** | Maintainability |
+| F22 | Incorrect status code for missing authorization | Analysability | $${\color{magenta}Invalid \space Response \space Data \space Fault}$$| Maintainability |
 | F23 | Wrong order of `if`-conditions | Functional Completeness | Internal Fault | Implementation |
 | F24 | Incorrect HTTP method in HTTP request | Analysability | Invalid Request Data Fault | Maintainability |
 | F25 | Comparing enumeration constant to the wrong field | Functional Completeness | Internal Fault | Implementation |
-| F26 | Security configuration mismatch | Authenticity | **Faulty Authorization** | Security |
+| F26 | Security configuration mismatch | Authenticity | $${\color{magenta}Faulty \space Authorization}$$  | Security |
 | F27 | Missing check for `UUID` in path variable | Integrity | Not Validating Input/Data | Security |
 
-### F1: Analysability & Maintainability → $${\color{magenta}Invalid \space Response \space Data}$$ 
+### F1: Analysability & Maintainability → $${\color{magenta}Invalid \space Response \space Data \space Fault}$$
 
 This fault involves returning an incorrect status code, where the service consistently returns status 1 even when the request fails. This fault resembles the "Invalid Request Data Fault" but instead of invalid request data, our fault has invalid response data. Therefore, we introduce a new category "Invalid Response Data Fault" to this subcategory.
 
@@ -114,7 +114,7 @@ F20 involves accessing a list of stations without checking if the list is empty,
 
 In F21, a while-loop can run indefinitely if all possible seat values are already taken and random generation yields no new seat. Due to the flawed internal implementation of the service, the fault was assigned to the "Internal Fault" type.
 
-### F22: Analysability & Maintainability → $${\color{magenta}Invalid \space Response \space Data}$$ 
+### F22: Analysability & Maintainability → $${\color{magenta}Invalid \space Response \space Data \space Fault}$$
 
 F22 involves incorrectly returning a status code of 403 (Forbidden) when it should be 401 (Unauthorized). Since both status codes are security-related responses, F22 could be classified as a Security Issue. However, returning a wrong response code does not directly influence the security of a service or system. Instead, the service is returning invalid response data (similar to F1) and is therefore assigned the newly created "Invalid Response Data Fault" type.
 
