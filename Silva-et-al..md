@@ -25,7 +25,7 @@ Taxonomy of faults in microservice systems and their association with non-functi
 | F21 | Potentially infinite loop in seat assignment | Functional Completeness | Internal Fault | Implementation |
 | F22 | Incorrect status code for missing authorization | Analysability | **Invalid Response Data Fault** | Maintainability |
 | F23 | Wrong order of `if`-conditions | Functional Completeness | Internal Fault | Implementation |
-| F24 | Incorrect HTTP method in HTTP request | Analysability | **Invalid Request Data Fault** | Maintainability |
+| F24 | Incorrect HTTP method in HTTP request | Analysability | Invalid Request Data Fault | Maintainability |
 | F25 | Comparing enumeration constant to the wrong field | Functional Completeness | Internal Fault | Implementation |
 | F26 | Security configuration mismatch | Authenticity | **Faulty Authorization** | Security |
 | F27 | Missing check for `UUID` in path variable | Integrity | Not Validating Input/Data | Security |
@@ -106,34 +106,34 @@ Using the wrong field within a condition leads to an incorrect comparison and un
 
 The logic for handling cookies is reversed, causing cookie values to be incorrectly assigned to null when a new value should have been generated. Like several prior faults, F19 stems from a logical error within a single service. 
 
-### F20: Technical Debt → Code Debt → $${\color{magenta}Insufficient \space Value \space Validation}$$
+### F20: Integrity & Security → Not Validating Input/Data
 
-F20 involves accessing a list of stations without checking if the list is empty, which triggers an IndexOutOfBoundsException. While this fault could reasonably be classified under the Exception Handling category due to the unhandled exception, it could also be placed under Technical Fault → Code Debt, as the service implementation fails to verify whether the list contains any values before attempting access. As with several prior faults, F20 was assigned to the custom issue type Insufficient Value Validation.
+F20 involves accessing a list of stations without checking if the list is empty, which triggers an IndexOutOfBoundsException. As the service implementation fails to validate whether the list contains any values before attempting access, F20 was assigned to "Not Validating Input/Data".
 
-### F21: Technical Debt → Code Debt → $${\color{magenta}Infinite \space Loop}$$
+### F21: Functional Completeness & Implementation → Internal Fault
 
-In F21, a while-loop can run indefinitely if all possible seat values are already taken, and random generation yields no new seat. Due to the flawed implementation of the service, which leads to infinite loops that negatively impact its reliability, this fault was classified under Code Debt within Technical Debt. Since none of the existing issue types in this subcategory appropriately describe F21, the issue type Infinite Loop was introduced.
+In F21, a while-loop can run indefinitely if all possible seat values are already taken and random generation yields no new seat. Due to the flawed internal implementation of the service, the fault was assigned to the "Internal Fault" type.
 
-### F22: Technical Debt → Code Debt → Inconsistent Code
+### F22: Analysability & Maintainability → $${\color{magenta}Invalid \space Response \space Data}$$ 
 
-F22 involves incorrectly returning a status code of 403 (Forbidden) when it should be 401 (Unauthorized). Since both status codes are security-related responses, F22 could be classified as a Security Issue. However, depending on the interpretation of Inconsistent Code, it could also be argued that returning an incorrect status code is inconsistent with the established HTTP protocol standard. In this case, F22 was classified under Technical Debt → Code Debt → Inconsistent Code.
+F22 involves incorrectly returning a status code of 403 (Forbidden) when it should be 401 (Unauthorized). Since both status codes are security-related responses, F22 could be classified as a Security Issue. However, returning a wrong response code does not directly influence the security of a service or system. Instead, the service is returning invalid response data (similar to F1) and is therefore assigned the newly created "Invalid Response Data Fault" type.
 
-### F23: Technical Debt → Code Debt → $${\color{magenta}Logic \space Sequence \space Error}$$
+### F23: Functional Completeness & Implementation → Internal Fault
 
-F23 arises from the incorrect ordering of if-statements, which prevents more specific conditions from being executed. Similar to F2, the incorrect logical order of statements was most accurately classified under the custom issue type of Logic Sequence Error.
+F23 arises from the incorrect ordering of if-statements, which prevents more specific conditions from being executed. This was most accurately classified under the fault type of "Internal Fault".
 
-### F24: Service Execution → Service Communication → HTTP Connection
+### F24: Analysability & Maintainability → Invalid Request Data Fault
 
-F24 stems from using the incorrect HTTP method (POST instead of DELETE), which is related to the configuration of the HTTP connection. Therefore, this fault is most accurately classified under Service Execution → Service Communication → HTTP Connection.
+F24 stems from using the incorrect HTTP method (POST instead of DELETE), which is related to the configuration of the HTTP request. Therefore, this fault is most accurately classified under "Invalid Request Data Fault".
 
-### F25: Technical Debt → Code Debt → $${\color{magenta}Condition \space Logic \space Error}$$
+### F25: Functional Completeness & Implementation → Internal Fault
 
-Similar to F18, F25 arises from an incorrect comparison, where the service compares a SeatClass constant with the number of available seats instead of the ticket’s seatType, presenting a logical misalignment in a conditional statement. Hence, F25 was assigned to the issue type of Condition Logic Error.
+Similar to F18, F25 arises from an incorrect comparison, where the service compares a SeatClass constant with the number of available seats instead of the ticket’s seatType, presenting a service internal fault. Hence, F25 was assigned to the fault type "Internal Fault".
 
-### F26: Security Issue → Authorization → Handling Authorization Header
+### F26: Authenticity & Security → $${\color{magenta}Faulty \space Authorization}$$ 
 
-An authorization rule is applied to an incorrect endpoint path, making the actual path accessible without restriction. Like F12 and F15, this fault is authorization-related and was most accurately classified as a Security Issue → Authorization → Handling Authorization Header.
+An authorization rule is applied to an incorrect endpoint path, making the actual path accessible without restriction. Like F12 and F15, this fault is authorization-related and was most accurately classified as a "Faulty Authorization".
 
-### F27: Technical Debt → Code Debt → $${\color{magenta}Insufficient \space Value \space Validation}$$
+### F27: Integrity & Security → Not Validating Input/Data
 
-F27 arises because the service implementation fails to check that a string is convertible to a UUID, which leads to a NumberFormatException. Although the taxonomy includes an issue type for Wrong use of Universally Unique Identifier (UUID) under Build Issue, the fault occurs at runtime rather than during the build process. Therefore, since the missing check for string validity is an implementation issue, F27 was classified under Technical Debt → Code Debt → Insufficient Value Verification.
+F27 arises because the service implementation fails to check that a string is convertible to a UUID, which leads to a NumberFormatException. Similarly to F20, this is classified as "Not Validating Input/Data".
