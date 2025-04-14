@@ -1,4 +1,4 @@
-# **Relationship between Faults and Test Levels**
+# Dependency of Faults and Test Levels
 
 A fault was labeled as Component or Integration if all test cases uncovering this fault were of the same test level. If tests of different test levels uncovered the same fault, we labeled this fault accordingly (e.g., F2: Component & Integration).
 
