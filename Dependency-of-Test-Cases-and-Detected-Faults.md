@@ -2,6 +2,10 @@
 
 A fault was labeled as Component or Integration if all test cases uncovering this fault were of the same test level. If tests of different test levels uncovered the same fault, we labeled this fault accordingly (e.g., F2: Component & Integration).
 
+
+![Bildschirmfoto 2025-04-14 um 20 36 48](https://github.com/user-attachments/assets/8186366b-b3c2-4b52-b6aa-88dffa732e7b)
+
+
 The following list highlights all test cases that uncovered each fault, along with their classification by test case level:
 
 - **F1a: Component**
@@ -403,7 +407,10 @@ The following list highlights all test cases that uncovered each fault, along wi
 
 # Dependency of Faults and Test Case Types
 
+
 The combination of the test suites revealed that the test cases of the combined test suite fall into one of three categories: **Happy Path Test, Edge Case Test, and Syntactic Test**. To determine which faults were discovered by which type of test case, we first extracted the fault-uncovering test cases through a keyword-based search. Each test case was then classified into one of the three types. A fault was labeled as **Happy, Edge Case,** or **Syntactic** if all test cases uncovering this fault were of the same type. If tests of different types uncovered the same fault, we labeled this fault accordingly (e.g., F4a: Happy & Edge Case).
+
+![Bildschirmfoto 2025-04-14 um 20 33 10](https://github.com/user-attachments/assets/2f65c052-339b-4153-821c-01fc297bb68e)
 
 The following list highlights all test cases that uncovered each fault, along with their classification by test case type:
 
