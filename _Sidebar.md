@@ -7,6 +7,8 @@
   * [Fault Mentions of Teams and Our Evaluation](./Fault-Identification#fault-mentions-of-teams-and-our-evaluation)
   * [Identified Faults](./Identified-Faults)
   * [Faults with multiple Occurrences within a Single Service](./Identified-Faults#faults-with-multiple-occurrences-within-a-single-service)
+  * [Identified Untypical Design Decisions](Identified-Untypical-Design-Decisions)
+  * [Special Fallback Issue](Special-Fallback-Issue)
 * **Fault Classification**
   * [Zhou et al.](./Zhou-et-al.)
   * [Waseem et al.](./Waseem-et-al.)
@@ -15,5 +17,3 @@
 * [Commit History Analysis](./Commit-History-Analysis)
 * [Dependency Test Cases and Detected Faults](Dependency-Test-Cases-and-Detected-Faults)
 * [Adjustments to the Original Source Code](Adjustments-to-the-Original-Source-Code)
-* [Identified Untypical Design Decisions](Identified-Untypical-Design-Decisions)
-* [Special Fallback Issue](Special-Fallback-Issue)
