@@ -1,4 +1,7 @@
 Taxonomy of faults in microservice systems and their association with non-functional attributes. 
+> The taxonomy of Silva et al. can be found in:
+> F. Silva, V. Lelli, I. Santos, and R. Andrade, “Towards a Fault Taxonomy for Microservices-Based Applications,” in Proceedings of the XXXVI Brazilian Symposium on Software Engineering, ser. SBES ’22. New York, NY, USA: Association for Computing Machinery, Oct. 2022, pp.
+247–256. [Online]. Available: https://doi.org/10.1145/3555228.3555245
 
 | Fault ID | Fault Description | Silva et al. Sub-Category | Fault | Characteristic |
 |----------|------------------|---------------------------|-------|---------------|
@@ -137,3 +140,4 @@ An authorization rule is applied to an incorrect endpoint path, making the actua
 ### F27: Integrity & Security → Not Validating Input/Data
 
 F27 arises because the service implementation fails to check that a string is convertible to a UUID, which leads to a NumberFormatException. Similarly to F20, this is classified as "Not Validating Input/Data".
+
