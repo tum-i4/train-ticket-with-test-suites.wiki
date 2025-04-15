@@ -1,4 +1,11 @@
 Taxonomy of issues in microservice systems.
+> The taxonomy of Waseem et al. can be found in M. Waseem, P. Liang, M. Shahin, A. Ahmad, and A. R. Nassab,
+“On the Nature of Issues in Five Open Source Microservices
+Systems: An Empirical Study,” in Proceedings of the 25th
+International Conference on Evaluation and Assessment in Software
+Engineering, ser. EASE ’21. New York, NY, USA: Association for
+Computing Machinery, Jun. 2021, pp. 201–210. [Online]. Available:
+https://dl.acm.org/doi/10.1145/3463274.3463337
 
 | Fault ID | Fault Description | Category | Sub-Category | Type of Issue |
 |----------|------------------|----------|--------------|--------------|
