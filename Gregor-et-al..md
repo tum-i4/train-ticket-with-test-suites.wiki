@@ -1,5 +1,11 @@
 Taxonomy of integration-relevant faults.
 
+> The taxonomy of Gregor et al. can be found in L. Gregor, A. Hentschel, L. Kastner, and A. Pretschner, “A
+Taxonomy of Integration-Relevant Faults for Microservice Testing.”
+in Proceedings of the 18th IEEE International Conference on
+Software Testing, Verification and Validation, 2025. [Online]. Available:
+https://mediatum.ub.tum.de/doc/1766486/
+
 | Fault ID | Category           | Sub-Category                  | Sub-Sub-Category     |
 |----------|--------------------|------------------------------|----------------------|
 | F12  | Connection Fault   | $${\color{magenta}Unauthorized \space Access \space Granted}$$ |                      |
