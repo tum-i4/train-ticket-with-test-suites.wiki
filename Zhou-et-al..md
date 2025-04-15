@@ -1,4 +1,11 @@
 Classification of faults into their into Root Causes (_Internal_, _Interaction_, and _Environment_,) and Influence (_Functional_, and _Non-Functional_).
+
+> The classification of Zhou et al. can be found in X. Zhou, X. Peng, T. Xie, J. Sun, C. Ji, W. Li, and D. Ding,
+“Fault Analysis and Debugging of Microservice Systems: Industrial
+Survey, Benchmark System, and Empirical Study,” IEEE Transactions
+on Software Engineering, vol. 47, no. 2, pp. 243–260, Feb. 2021,
+conference Name: IEEE Transactions on Software Engineering. [Online].
+Available: https://ieeexplore.ieee.org/abstract/document/8580420
                
 |  | **Functional**                                                                 | **Non-Functional**         |
 |----------------|------------------------------------------------------------------------------|---------------------------| 
